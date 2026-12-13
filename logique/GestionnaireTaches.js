@@ -18,4 +18,11 @@ export class GestionnaireTaches{
         this.stockage.sauvegarder(this.taches);
         return true;
     }
+
+    // POUR ACOMPTER LE NOMBRE DE TACHES TERMINER
+    compterTerminees(){
+        
+       const terminees = this.taches.filter((tache) => tache.terminee === true )
+       return terminees.length
+    }
 }
