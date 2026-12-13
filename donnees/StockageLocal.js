@@ -1,7 +1,7 @@
 export class StockageLocal{
     sauvegarder(taches){
         localStorage.setItem("taches", JSON.stringify(taches));
-        console.log("ces donnée" + taches + " on etait sauvegarder ")
+         localStorage.setItem("taches", JSON.stringify(taches));
     }
 
     charger(){

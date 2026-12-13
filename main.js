@@ -1,6 +1,6 @@
 import { StockageLocal } from "./donnees/StockageLocal.js";
-
-const stockage = new StockageLocal();
-console.log(stockage.charger());   // [] la première fois
-stockage.sauvegarder([{ titre: "Test", terminee: false }]);
-console.log(stockage.charger());   // [{ titre: "Test", terminee: false }]
+import { GestionnaireTaches } from "./logique/GestionnaireTaches.js";
+localStorage.removeItem("taches");
+const gestionnaire = new GestionnaireTaches(new StockageLocal())
+gestionnaire.ajouter("Apprendre SOLID");
+console.log(gestionnaire.taches);
