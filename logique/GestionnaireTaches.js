@@ -1,4 +1,5 @@
 import { filtres } from "./filtres.js";
+import { compterTerminees } from "./comptage.js";
 export class GestionnaireTaches{
     constructor(stockage){
        this.stockage = stockage
@@ -21,9 +22,8 @@ export class GestionnaireTaches{
 
     // POUR ACOMPTER LE NOMBRE DE TACHES TERMINER
     compterTerminees(){
-        
-       const terminees = this.taches.filter((tache) => tache.terminee === true )
-       return terminees.length
+     
+      return compterTerminees(this.taches)
     }
 
     // POUR LISTER TOUTE LES TACHES PAR RAPPORT AU FILTRE 
@@ -35,4 +35,5 @@ export class GestionnaireTaches{
         }  
         return this.taches.filter(filtre)
     }
+
 }
